@@ -5,8 +5,8 @@ const CONFIG = { user: "", repo: "", ref: "" };
 
 /* Shown at the bottom of the Files panel so you can tell which copy of viewer.js is running.
    style.css carries the same number (--ver) and the viewer warns if the two don't match. */
-const VERSION = "v3";
-const VERSION_NOTE = "v3";
+const VERSION = "v4";
+const VERSION_NOTE = "v4";
 
 const IMG = ["png","jpg","jpeg","gif","webp","svg","ico","bmp","avif"];
 const VIDEO = ["mp4","webm","ogv","mov","m4v"];
@@ -75,37 +75,205 @@ const ICONS = {
   key: "data:image/png;base64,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",
   gear: "data:image/png;base64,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",
   file: "data:image/png;base64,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",
-  newtab: "data:image/png;base64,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"
+  newtab: "data:image/png;base64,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",
+  search: "data:image/png;base64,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"
 };
 
 
-/* ---------- top-bar menus (Cloaking, Panic key, Settings share these) ---------- */
-function closeMenus(except) {
-  document.querySelectorAll(".cloak-menu.open").forEach(m => {
-    if (m !== except) { m.classList.remove("open"); m.dispatchEvent(new Event("menuclose")); }
-  });
-  document.querySelectorAll(".tab").forEach(t => {
-    const m = t.parentNode && t.parentNode.querySelector(".cloak-menu");
-    t.setAttribute("aria-expanded", m && m.classList.contains("open") ? "true" : "false");
-  });
-}
-/* A top-bar tab with an app-style icon, plus the dropdown it opens */
-function makeTab(id, label, iconSrc, menu) {
-  const tab = h("button", { class: "tab", id, "aria-haspopup": "true", "aria-expanded": "false" },
-    h("span", { class: "ico" }, h("img", { src: iconSrc, alt: "" })),
-    h("span", { class: "tab-label", text: label }));
-  tab.onclick = e => {
-    e.stopPropagation();
-    const open = !menu.classList.contains("open");
-    closeMenus(menu);
-    FilesPanel.close();
-    menu.classList.toggle("open", open);
-    tab.setAttribute("aria-expanded", open ? "true" : "false");
-    menu.dispatchEvent(new Event(open ? "menuopen" : "menuclose"));
+/* ======================================================================
+   Window manager: every bottom-bar button opens a window you can drag,
+   resize, minimise, maximise and close. Open files are windows too.
+   ====================================================================== */
+const Windows = (() => {
+  const wins = new Map();
+  let zTop = 20, cascade = 0, focused = null;
+  const MIN_W = 280, MIN_H = 170;
+  const desk = () => $("desktop");
+  const small = () => { const d = desk(); return !!d && d.clientWidth <= 700; };   // phones: windows open maximised
+
+  function place(w) {
+    const s = w.el.style;
+    if (w.max) { s.left = "0px"; s.top = "0px"; s.width = "100%"; s.height = "100%"; }
+    else { s.left = Math.round(w.x) + "px"; s.top = Math.round(w.y) + "px"; s.width = Math.round(w.w) + "px"; s.height = Math.round(w.h) + "px"; }
+    w.el.classList.toggle("max", !!w.max);
+  }
+  function clampRect(w) {
+    const d = desk();
+    if (!d || !d.clientWidth) return;
+    const dw = d.clientWidth, dh = d.clientHeight;
+    w.w = clamp(w.w, Math.min(MIN_W, dw), Math.max(MIN_W, dw));
+    w.h = clamp(w.h, Math.min(MIN_H, dh), Math.max(MIN_H, dh));
+    /* a window that fits stays fully on screen; one bigger than the screen keeps its title bar reachable */
+    w.x = w.w <= dw ? clamp(w.x, 0, dw - w.w) : clamp(w.x, 70 - w.w, dw - 70);
+    w.y = w.h <= dh ? clamp(w.y, 0, dh - w.h) : clamp(w.y, 0, Math.max(0, dh - 40));
+  }
+  function saveGeo(w) {
+    const all = Store.get("winpos", {});
+    all[w.id] = { x: Math.round(w.x), y: Math.round(w.y), w: Math.round(w.w), h: Math.round(w.h), max: small() ? false : !!w.max };
+    const keys = Object.keys(all);
+    if (keys.length > 80) delete all[keys[0]];
+    Store.set("winpos", all);
+  }
+  const visible = () => [...wins.values()].filter(w => !w.hidden);
+
+  function focus(w) {
+    if (!w || w.hidden) return;
+    wins.forEach(x => x.el.classList.toggle("focused", x === w));
+    if (focused !== w) w.el.style.zIndex = String(++zTop);
+    focused = w;
+    if (w.onFocus) w.onFocus(w);
+    refreshDock();
+  }
+  function show(w) {
+    w.hidden = false;
+    w.el.classList.remove("is-hidden");
+    clampRect(w); place(w);
+    w.el.style.zIndex = String(++zTop);
+    focused = null; focus(w);
+    w.content.dispatchEvent(new Event("winopen"));
+    updateDesk(); refreshDock();
+  }
+  function hide(w) {
+    if (w.hidden) return;
+    w.hidden = true;
+    w.el.classList.add("is-hidden");
+    w.el.classList.remove("focused");
+    if (w.onHide) w.onHide(w);
+    w.content.dispatchEvent(new Event("winclose"));
+    if (focused === w) {
+      focused = null;
+      const next = visible().sort((a, b) => (+b.el.style.zIndex || 0) - (+a.el.style.zIndex || 0))[0];
+      if (next) focus(next);
+    }
+    updateDesk(); refreshDock();
+  }
+  function destroy(w) {
+    hide(w);
+    w.el.remove();
+    wins.delete(w.id);
+    updateDesk(); refreshDock();
+  }
+  function close(w) { if (w.onClose) w.onClose(w); else hide(w); }
+  function toggleMax(w) {
+    w.max = !w.max; place(w); saveGeo(w); focus(w);
+    w.content.dispatchEvent(new Event("winresize"));
+  }
+  function updateDesk() {
+    const d = $("desk");
+    if (d) d.style.display = visible().length ? "none" : "";
+  }
+
+  function startDrag(w, e) {
+    if ((e.button != null && e.button !== 0) || w.max) return;
+    if (e.target.closest(".win-btn, .win-tools")) return;
+    e.preventDefault();
+    const bar = e.currentTarget, sx = e.clientX, sy = e.clientY, ox = w.x, oy = w.y, d = desk();
+    try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+    d.classList.add("dragging");
+    const mv = ev => { w.x = ox + ev.clientX - sx; w.y = oy + ev.clientY - sy; clampRect(w); place(w); };
+    const up = () => {
+      bar.removeEventListener("pointermove", mv); bar.removeEventListener("pointerup", up); bar.removeEventListener("pointercancel", up);
+      d.classList.remove("dragging"); saveGeo(w);
+    };
+    bar.addEventListener("pointermove", mv); bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+  }
+  function startResize(w, e, dir) {
+    if ((e.button != null && e.button !== 0) || w.max) return;
+    e.preventDefault(); e.stopPropagation();
+    const hd = e.currentTarget, sx = e.clientX, sy = e.clientY, d = desk();
+    const o = { x: w.x, y: w.y, w: w.w, h: w.h }, dw = d.clientWidth, dh = d.clientHeight;
+    try { hd.setPointerCapture(e.pointerId); } catch (_) {}
+    d.classList.add("dragging");
+    const mv = ev => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy;
+      let X = o.x, Y = o.y, W = o.w, H = o.h;
+      if (dir.includes("e")) W = o.w + dx;
+      if (dir.includes("s")) H = o.h + dy;
+      if (dir.includes("w")) { W = o.w - dx; X = o.x + dx; }
+      if (dir.includes("n")) { H = o.h - dy; Y = o.y + dy; }
+      if (W < MIN_W) { if (dir.includes("w")) X -= (MIN_W - W); W = MIN_W; }
+      if (H < MIN_H) { if (dir.includes("n")) Y -= (MIN_H - H); H = MIN_H; }
+      if (Y < 0) { if (dir.includes("n")) H += Y; Y = 0; }
+      if (X < 0) { if (dir.includes("w")) W += X; X = 0; }
+      if (X + W > dw) W = dw - X;          // can’t grow past the edges of the desktop
+      if (Y + H > dh) H = dh - Y;
+      w.x = X; w.y = Y; w.w = W; w.h = H; place(w);
+    };
+    const up = () => {
+      hd.removeEventListener("pointermove", mv); hd.removeEventListener("pointerup", up); hd.removeEventListener("pointercancel", up);
+      d.classList.remove("dragging"); saveGeo(w); w.content.dispatchEvent(new Event("winresize"));
+    };
+    hd.addEventListener("pointermove", mv); hd.addEventListener("pointerup", up); hd.addEventListener("pointercancel", up);
+  }
+
+  function create(o) {
+    const saved = Store.get("winpos", {})[o.id] || {};
+    const n = cascade++ % 8;
+    const w = {
+      id: o.id, kind: o.kind || "app", content: o.content, onFocus: o.onFocus, onClose: o.onClose, onHide: o.onHide,
+      x: saved.x != null ? saved.x : 30 + n * 30, y: saved.y != null ? saved.y : 18 + n * 28,
+      w: saved.w || o.w || 420, h: saved.h || o.h || 480, max: small() ? true : !!saved.max, hidden: true, btn: null, tab: null
+    };
+    const iconEl = o.icon ? h("img", { class: "win-ico" + (o.inv ? " inv" : ""), src: o.icon, alt: "" }) : h("span", { class: "win-emoji", text: o.emoji || "" });
+    const bMin = h("button", { class: "win-btn", title: "Minimise", "aria-label": "Minimise", text: "–" });
+    const bMax = h("button", { class: "win-btn", title: "Maximise / restore", "aria-label": "Maximise or restore", text: "□" });
+    const bX = h("button", { class: "win-btn x", title: "Close", "aria-label": "Close", text: "✕" });
+    w.titleEl = h("span", { class: "win-title", text: o.title });
+    const bar = h("div", { class: "win-bar" }, iconEl, w.titleEl, h("span", { class: "win-tools" }, ...(o.tools || [])), bMin, bMax, bX);
+    w.body = h("div", { class: "win-body" }, o.content, ...(o.extra || []));
+    const handles = ["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(dr => h("div", { class: "win-rs rs-" + dr, "data-dir": dr }));
+    w.el = h("div", { class: "win is-hidden " + w.kind, role: "dialog", "aria-label": o.title }, bar, w.body, ...handles);
+    w.setTitle = t => { w.titleEl.textContent = t; w.el.setAttribute("aria-label", t); };
+
+    w.el.addEventListener("pointerdown", () => focus(w), true);
+    bar.addEventListener("pointerdown", e => startDrag(w, e));
+    bar.addEventListener("dblclick", e => { if (!e.target.closest(".win-btn, .win-tools")) toggleMax(w); });
+    handles.forEach(hd => hd.addEventListener("pointerdown", e => startResize(w, e, hd.getAttribute("data-dir"))));
+    bMin.onclick = () => hide(w);
+    bMax.onclick = () => toggleMax(w);
+    bX.onclick = () => close(w);
+
+    wins.set(w.id, w);
+    desk().appendChild(w.el);
+    clampRect(w); place(w);
+    return w;
+  }
+
+  /* ----- app windows (Files, Find repo, Cloaking, Panic key, Settings) get a bottom-bar button ----- */
+  function app(o) {
+    const w = create({ ...o, kind: "app" });
+    const btn = h("button", { class: "dock-btn", id: o.btnId || (o.id + "Btn"), title: o.title, "aria-label": o.title, "aria-expanded": "false" },
+      h("img", { src: o.icon, alt: "", class: o.inv ? "inv" : "" }));
+    btn.onclick = e => { e.stopPropagation(); toggleApp(o.id); };
+    const dock = $("dockApps");
+    if (dock) dock.append(btn);
+    w.btn = btn;
+    return w;
+  }
+  function toggleApp(id) {
+    const w = wins.get(id);
+    if (!w) return;
+    if (w.hidden) show(w); else if (focused === w) hide(w); else focus(w);
+  }
+  const openApp = id => { const w = wins.get(id); if (w) { if (w.hidden) show(w); else focus(w); } };
+  const hideApp = id => { const w = wins.get(id); if (w) hide(w); };
+  const hideApps = () => wins.forEach(w => { if (w.kind === "app") hide(w); });
+
+  function init() {
+    if (window.ResizeObserver) new ResizeObserver(() => wins.forEach(w => { clampRect(w); place(w); })).observe(desk());
+    /* clicking inside a page (an iframe) doesn't reach us, but the page does take keyboard focus: use that to raise its window */
+    window.addEventListener("blur", () => setTimeout(() => {
+      const a = document.activeElement;
+      if (a && a.localName === "iframe") { const el = a.closest(".win"); const w = el && [...wins.values()].find(x => x.el === el); if (w) focus(w); }
+    }, 0));
+  }
+
+  return {
+    create, app, show, hide, focus, destroy, toggleMax, toggleApp, openApp, hideApp, hideApps, init,
+    get: id => wins.get(id), all: () => [...wins.values()], focusedWin: () => focused,
+    isShown: el => { const w = el && el.closest && el.closest(".win"); return !!w && !w.classList.contains("is-hidden"); }
   };
-  menu.addEventListener("click", e => e.stopPropagation());
-  return h("div", { class: "tabwrap" }, tab, menu);
-}
+})();
 
 
 /* ======================================================================
@@ -120,7 +288,7 @@ const Loader = (() => {
   const TITLE_FAIL  = "Couldn’t load the files";
 
   const CSS = `
-    .ms-overlay { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; display: none;
+    .ms-overlay { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; display: none;
       flex-direction: column; align-items: center; gap: 10px; padding: 16px 14px 12px; overflow: auto;
       background: rgba(var(--bg-rgb), .92); color: var(--text); }
     .ms-title { font-size: 18px; font-weight: 700; text-align: center; line-height: 1.3; max-width: 560px; }
@@ -166,7 +334,7 @@ const Loader = (() => {
     const hint = h("div", { class: "ms-hint", text: "Click to dig. Right-click to flag a mine." });
     const wrap = h("div", { class: "ms-wrap" });
     overlay  = h("div", { class: "ms-overlay" }, titleEl, readyBox, errBox, hint, wrap);
-    $("body").appendChild(overlay);
+    $("desktop").appendChild(overlay);
 
     try { createMinesweeper(wrap); }
     catch (e) { wrap.append(msg("Minesweeper couldn’t start: " + e.message, true)); }
@@ -395,6 +563,7 @@ function createMinesweeper(parent) {
 }
 
 
+
 /* ======================================================================
    Settings: theme, background, brightness, saved data
    ====================================================================== */
@@ -448,6 +617,7 @@ function applyTheme() {
   r.setProperty("--code-bg", "rgba(" + br + "," + bgc + "," + bb + ",.82)");
   r.setProperty("--panel-a", String(S.panelAlpha / 100));
   r.setProperty("--bf", S.brightness === 100 ? "none" : "brightness(" + (S.brightness / 100) + ")");
+  r.setProperty("--ico-filter", dark ? "invert(1)" : "none");   // dark icons get flipped on dark themes
   r.colorScheme = dark ? "dark" : "light";
   Theme.accent = accent; Theme.dark = dark;
   if (Rain) Rain.setColor(accent);
@@ -654,7 +824,7 @@ const SettingsUI = (() => {
       : "This browser can’t protect saved data from being cleared.");
   }
 
-  function mount(topbar) {
+  function mount() {
     /* theme */
     const swatches = Object.keys(THEMES).map(id => {
       const t = THEMES[id];
@@ -758,18 +928,18 @@ const SettingsUI = (() => {
       check("Reopen my tabs next time", "reopenTabs", "", null),
       h("div", { class: "pk-row" }, resetBtn));
 
-    menu = h("div", { class: "cloak-menu wide scroll", id: "settingsMenu", role: "dialog", "aria-label": "Settings" },
-      h("div", { class: "cm-desc", text: "Settings" }),
+    menu = h("div", { class: "win-content", id: "settingsMenu" },
       themeSec, bgSec, dispSec, dataSec, sessSec,
       h("div", { class: "cm-hint ver-line", text: "Viewer " + VERSION_NOTE }), fileInput);
-    menu.addEventListener("menuopen", () => { syncAll(); renderSaves(); renderPersist(); });
+    menu.addEventListener("winopen", () => { syncAll(); renderSaves(); renderPersist(); });
 
-    topbar.querySelector(".spacer").before(makeTab("settingsTab", "Settings", ICONS.gear, menu));
+    Windows.app({ id: "settings", btnId: "settingsTab", title: "Settings", icon: ICONS.gear, content: menu, w: 450, h: 580 });
     syncAll();
   }
 
   return { mount, syncAll };
 })();
+
 
 
 /* ======================================================================
@@ -924,7 +1094,7 @@ const Cloak = (() => {
     else openData(pageHtml(src, title, icon));
   }
 
-  function mount(topbar) {
+  function mount(tray) {
     const status = h("div", { class: "cloak-status", role: "status" },
       h("span", { class: "dot" + (active ? " on" : "") }),
       h("span", { text: active ? "Cloaking active" : "Cloaking inactive" }));
@@ -943,7 +1113,7 @@ const Cloak = (() => {
     const isPresetOn = name => iconInput.value.trim().toLowerCase() === presetToken(name).toLowerCase();
     const presetBtns = Object.keys(PRESETS).map(name => {
       const b = h("button", { class: "cm-preset", type: "button", "data-preset": name },
-        h("img", { src: PRESETS[name].icon, alt: "", width: "16", height: "16" }),
+        h("img", { class: "inv", src: PRESETS[name].icon, alt: "", width: "16", height: "16" }),
         h("span", { text: name }));
       b.onclick = () => {
         const p = PRESETS[name];
@@ -979,13 +1149,15 @@ const Cloak = (() => {
       setNote("Cloaking is already active in this tab (" + TYPES[active].label + ").");
     }
 
-    menu = h("div", { class: "cloak-menu", id: "cloakMenu", role: "dialog", "aria-label": "Cloaking" },
+    menu = h("div", { class: "win-content", id: "cloakMenu" },
       h("div", { class: "cm-desc", text: "Select Cloaking" }), titleInput, iconInput, presetRow, ...optBtns, noteEl);
-    topbar.append(makeTab("cloakTab", "Cloaking", ICONS.cloak, menu), h("div", { class: "spacer" }), status);
+    Windows.app({ id: "cloak", btnId: "cloakTab", title: "Cloaking", icon: ICONS.cloak, inv: true, content: menu, w: 390, h: 600 });
+    tray.append(status);
   }
 
   return { mount };
 })();
+
 
 
 /* ======================================================================
@@ -1027,8 +1199,8 @@ const Panic = (() => {
   function activate(persist = true) {
     if (on) return;
     on = true; buffer = [];
-    closeMenus();
     stopCapture();
+    Windows.hideApps();
     overlay.style.display = "block";
     document.documentElement.style.background = "#fff";
     const stg = $("stage"); if (stg) stg.setAttribute("inert", "");
@@ -1056,7 +1228,7 @@ const Panic = (() => {
   const swallow = e => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
 
   function onKey(e) {
-    if (capture && menu && !menu.classList.contains("open")) stopCapture();   // menu was closed while recording
+    if (capture && menu && !Windows.isShown(menu)) stopCapture();   // menu was closed while recording
     if (capture) { swallow(e); record(e); return; }
     if (on) {                                     // white screen: swallow everything and watch for the unlock combination
       swallow(e);
@@ -1108,7 +1280,7 @@ const Panic = (() => {
       : "Set a panic key and an unlock combination to turn it on.";
   }
 
-  function mount(topbar) {
+  function mount() {
     overlay = h("div", { id: "panicOverlay", tabindex: "-1", "aria-hidden": "true" });
     $("app").appendChild(overlay);
 
@@ -1127,8 +1299,7 @@ const Panic = (() => {
     clearKey.onclick = () => { stopCapture(); cfg.key = null; save(); render(); };
     clearSteps.onclick = () => { capture = null; draft = []; cfg.unlock = []; save(); render(); };
 
-    menu = h("div", { class: "cloak-menu", id: "panicMenu", role: "dialog", "aria-label": "Panic key" },
-      h("div", { class: "cm-desc", text: "Panic key" }),
+    menu = h("div", { class: "win-content", id: "panicMenu" },
       h("div", { class: "cm-hint", text: "Press your panic key and the screen turns fully white. It stays white until you type your unlock combination." }),
       h("div", { class: "cm-label", text: "Panic key" }),
       h("div", { class: "pk-row" }, keyBtn, clearKey),
@@ -1139,9 +1310,9 @@ const Panic = (() => {
         h("span", { text: "Close all open tabs when panic is pressed (stops their sound)" })),
       noteEl,
       h("div", { class: "cm-hint", text: "Plain letters typed into a text box won’t trigger the panic key." }));
-    menu.addEventListener("menuclose", () => stopCapture());
+    menu.addEventListener("winclose", () => stopCapture());
 
-    topbar.querySelector(".spacer").before(makeTab("panicTab", "Panic key", ICONS.key, menu));
+    Windows.app({ id: "panic", btnId: "panicTab", title: "Panic key", icon: ICONS.key, inv: true, content: menu, w: 390, h: 570 });
     document.addEventListener("keydown", onKey, true);   // capture phase: runs before everything else
     render();
 
@@ -1154,6 +1325,7 @@ const Panic = (() => {
 })();
 
 /* Compare the version in style.css with this file's. Retries because the stylesheet can still be loading. */
+
 
 /* ======================================================================
    Repo viewer
@@ -1282,8 +1454,8 @@ async function fetchManifest(ref) {
   throw last;
 }
 
-async function loadFileList() {
-  const refs = [repo.ref, "main", "master"].filter((v, i, a) => v && a.indexOf(v) === i);
+async function listWith(rawRefs) {
+  const refs = rawRefs.filter((v, i, a) => v && a.indexOf(v) === i);
   const errors = [], hints = [];
   const done = (ref, list, via) => { repo.ref = ref; repo.via = via; if (via !== "saved") cachePut(ref, list); return list; };
   let sizeLimit = false, rateLimit = false;
@@ -1340,6 +1512,19 @@ async function loadFileList() {
   throw err;
 }
 
+/* tries the usual branch names first; if the repo uses another default branch (develop, trunk…), asks GitHub once */
+async function loadFileList() {
+  try { return await listWith([repo.ref, "main", "master"]); }
+  catch (e) {
+    try {
+      const r = await apiFetch(`https://api.github.com/repos/${repo.user}/${repo.name}`);
+      const def = (await r.json()).default_branch;
+      if (def && ![repo.ref, "main", "master"].includes(def)) return await listWith([def]);
+    } catch (_) {}
+    throw e;
+  }
+}
+
 
 function icon(path) {
   const e = ext(path);
@@ -1381,80 +1566,83 @@ function renderList(filter = "") {
 }
 
 
+
 /* ======================================================================
-   Open files = tabs. Each tab keeps its own page alive while you switch.
+   Open files = windows. Each one is also a tab in the bottom bar and keeps
+   its page alive while you use something else.
    ====================================================================== */
 const tabs = [];
 let activeTab = null, tabSeq = 0;
 const tabForPath = p => tabs.find(t => t.path === p);
 
 function openFile(path) {
-  FilesPanel.close();
   let t = tabForPath(path);
   if (!t) t = createTab(path);
-  activateTab(t);
+  else Windows.show(t.win);
   saveSession();
   return t;
 }
 function createTab(path) {
-  const t = { id: ++tabSeq, path, ext: ext(path), el: h("div", { class: "tabview" }), text: "", showSource: false, canToggle: false, blobUrl: null, closed: false, cleanup: null };
-  t.el.style.display = "none";
+  const t = { id: ++tabSeq, path, ext: ext(path), el: h("div", { class: "tabview" }), text: "", showSource: false, canToggle: false, blobUrl: null, closed: false, cleanup: null, win: null };
   t.el.replaceChildren(msg("Loading…"));
-  $("view").appendChild(t.el);
+  const tog = h("button", { class: "win-tool", style: "display:none" });
+  const live = h("a", { class: "win-tool", style: "display:none", target: "_blank", rel: "noopener", text: "Open page" });
+  const raw = h("a", { class: "win-tool", target: "_blank", rel: "noopener", text: "Raw" });
+  const fsb = h("button", { class: "win-tool", title: "Fullscreen (F)", "aria-label": "Fullscreen", text: "⛶" });
+  const exit = h("button", { class: "exit-fs", text: "✕ Exit fullscreen" });
+  t.tools = { tog, live, raw };
+  tog.onclick = () => { t.showSource = !t.showSource; drawTab(t); updateTools(t); };
+  fsb.onclick = () => toggleFs(t);
+  exit.onclick = () => { try { document.exitFullscreen(); } catch (_) {} };
   tabs.push(t);
+  t.win = Windows.create({
+    id: "file:" + repo.user + "/" + repo.name + ":" + path, kind: "file", title: path, emoji: icon(path),
+    content: t.el, extra: [exit], tools: [tog, live, raw, fsb], w: 780, h: 520,
+    onFocus: () => {
+      activeTab = t;
+      try { history.replaceState(null, "", "#" + encodeURIComponent(t.path)); } catch (_) {}
+      markFiles();
+    },
+    onHide: () => pauseMedia(t),
+    onClose: () => closeTab(t)
+  });
+  t.win.tab = t;
+  updateTools(t);
   loadTab(t);
-  renderTaskbar();
+  Windows.show(t.win);
   return t;
 }
-function pauseMedia(t) { try { t.el.querySelectorAll("video, audio").forEach(m => m.pause()); } catch (_) {} }
-function activateTab(t) {
-  const prev = activeTab;
-  if (prev && prev !== t) { prev.el.style.display = "none"; pauseMedia(prev); }
-  activeTab = t;
-  t.el.style.display = "block";
-  const desk = $("desk"); if (desk) desk.style.display = "none";
-  syncToolbar(); markFiles(); renderTaskbar();
-  try { history.replaceState(null, "", "#" + encodeURIComponent(t.path)); } catch (_) {}
-}
-function closeTab(t) {
-  if (t.closed) return;
-  t.closed = true;
-  const i = tabs.indexOf(t);
-  if (t.blobUrl) { URL.revokeObjectURL(t.blobUrl); t.blobUrl = null; }
-  if (t.cleanup) { try { t.cleanup(); } catch (_) {} }
-  t.el.remove();
-  tabs.splice(i, 1);
-  if (activeTab === t) {
-    activeTab = null;
-    const next = tabs[i] || tabs[i - 1];
-    if (next) activateTab(next);
-    else {
-      const d = $("desk"); if (d) d.style.display = "";
-      syncToolbar();
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
-    }
-  }
-  renderTaskbar(); markFiles(); saveSession();
-}
-/* Used by the panic key: closes every tab (this also stops any sound they were playing) */
-function closeAllTabs() { [...tabs].forEach(closeTab); }
-
-function syncToolbar() {
-  const t = activeTab;
-  const raw = $("rawLink"), live = $("liveLink"), tog = $("toggleBtn"), title = $("title");
-  if (!title) return;
-  if (!t) { title.textContent = "No file open"; raw.style.display = live.style.display = tog.style.display = "none"; return; }
-  title.textContent = t.path;
-  raw.setAttribute("href", fileUrl(t.path)); raw.style.display = "";
+function updateTools(t) {
+  const { tog, live, raw } = t.tools;
+  raw.setAttribute("href", fileUrl(t.path));
   const showLive = repo.big && ["html", "htm"].includes(t.ext);
   live.style.display = showLive ? "" : "none";
   if (showLive) live.setAttribute("href", liveRoot() + encPath(t.path));
-  if (t.canToggle) {
-    tog.style.display = "";
-    tog.textContent = t.showSource ? "Show rendered" : "Show source";
-    tog.onclick = () => { t.showSource = !t.showSource; drawTab(t); syncToolbar(); };
-  } else tog.style.display = "none";
+  tog.style.display = t.canToggle ? "" : "none";
+  tog.textContent = t.showSource ? "Page" : "Source";
+  tog.title = t.showSource ? "Show the rendered page" : "Show the source code";
 }
+function activateTab(t) { Windows.show(t.win); }
+function pauseMedia(t) { try { t.el.querySelectorAll("video, audio").forEach(m => m.pause()); } catch (_) {} }
+function closeTab(t) {
+  if (t.closed) return;
+  t.closed = true;
+  if (t.blobUrl) { URL.revokeObjectURL(t.blobUrl); t.blobUrl = null; }
+  if (t.cleanup) { try { t.cleanup(); } catch (_) {} }
+  const i = tabs.indexOf(t);
+  if (i >= 0) tabs.splice(i, 1);
+  Windows.destroy(t.win);
+  if (activeTab === t) {
+    activeTab = null;
+    const f = Windows.focusedWin();
+    if (f && f.tab) activeTab = f.tab;
+    else { try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} }
+  }
+  markFiles(); refreshDock(); saveSession();
+}
+/* Used by the panic key: closes every file window (this also stops any sound they were playing) */
+function closeAllTabs() { [...tabs].forEach(closeTab); }
+
 function markFiles() {
   document.querySelectorAll("#fileList .file-btn").forEach(b => {
     const p = b.getAttribute("data-path");
@@ -1462,27 +1650,8 @@ function markFiles() {
     b.classList.toggle("open", !!tabForPath(p));
   });
 }
-function renderTaskbar() {
-  const box = $("tasks");
-  if (!box) return;
-  box.replaceChildren(...tabs.map(t => {
-    const x = h("button", { class: "task-x", title: "Close tab", "aria-label": "Close " + t.path, text: "✕" });
-    x.onclick = e => { e.stopPropagation(); closeTab(t); };
-    const b = h("div", { class: "task" + (t === activeTab ? " active" : ""), role: "tab", tabindex: "0", title: t.path, "aria-selected": t === activeTab ? "true" : "false" },
-      h("span", { class: "task-ico", text: icon(t.path) }), h("span", { class: "task-name", text: t.path.split("/").pop() }), x);
-    b.onclick = e => { e.stopPropagation(); activateTab(t); };
-    b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activateTab(t); } };
-    b.onauxclick = e => { if (e.button === 1) { e.preventDefault(); closeTab(t); } };
-    return b;
-  }));
-  const act = box.querySelector(".task.active");
-  if (act) {   // keep the active tab in view without scrolling the page
-    if (act.offsetLeft < box.scrollLeft) box.scrollLeft = act.offsetLeft - 4;
-    else if (act.offsetLeft + act.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = act.offsetLeft + act.offsetWidth - box.clientWidth + 4;
-  }
-}
 function saveSession() {
-  if (!S.reopenTabs) return;
+  if (!S.reopenTabs || !isHome()) return;
   Store.set("session", { paths: tabs.map(t => t.path), active: activeTab ? activeTab.path : "" });
 }
 function restoreSession(initial) {
@@ -1493,6 +1662,16 @@ function restoreSession(initial) {
   const a = tabForPath(initial) || tabForPath(ses.active) || tabs[0];
   if (a) activateTab(a);
 }
+async function toggleFs(t) {
+  t = t || activeTab;
+  if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch (_) {} return; }
+  if (!t || !t.win) return;
+  try {
+    if (!t.win.body.requestFullscreen) throw new Error("unsupported");
+    await t.win.body.requestFullscreen();
+  } catch (_) { Windows.toggleMax(t.win); }   // browsers without fullscreen: fill the screen instead
+}
+
 
 /* ---------- loading what a tab shows ---------- */
 async function loadTab(t) {
@@ -1528,7 +1707,7 @@ async function loadTab(t) {
     t.text = text;
     t.canToggle = ["html", "htm"].includes(e) || (["md", "markdown"].includes(e) && !!window.marked);
     drawTab(t);
-    if (t === activeTab) syncToolbar();
+    updateTools(t);
   } catch (err) {
     put(h("div", { class: "msg error" },
       h("div", { text: "Couldn’t load “" + path + "”: " + err.message }),
@@ -1914,43 +2093,48 @@ function hookLinks(iframe, base) {
 }
 
 
-const app = () => $("app");
-function updateFsBtn() {
-  const on = !!document.fullscreenElement || app().classList.contains("focus");
-  $("fsBtn").textContent = on ? "✕ Exit fullscreen" : "⛶ Fullscreen";
-}
-async function toggleFs() {
-  if (document.fullscreenElement) { await document.exitFullscreen(); return; }
-  if (app().classList.contains("focus")) { app().classList.remove("focus"); updateFsBtn(); return; }
-  const el = $("content");
-  try {
-    if (!el.requestFullscreen) throw new Error("unsupported");
-    await el.requestFullscreen();
-  } catch (_) {
-    app().classList.add("focus");   // fallback: hide the sidebar and fill the window
-  }
-  updateFsBtn();
-}
-
 
 /* ======================================================================
-   Layout: top bar (Cloaking · Panic key · Settings), window area, bottom taskbar (Files + open tabs)
+   Layout: a desktop for the windows, and one bar at the bottom with every button
    ====================================================================== */
+let homeRepo = null;
+const isHome = () => !!homeRepo && repo.user === homeRepo.user && repo.name === homeRepo.name;
+
 const FilesPanel = {
-  open() {
-    const p = $("sidebar"), b = $("filesBtn");
-    if (!p) return;
-    closeMenus();
-    p.classList.add("open"); b.classList.add("on"); b.setAttribute("aria-expanded", "true");
-    if (!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) { const s = $("search"); if (s) s.focus(); }
-  },
-  close() {
-    const p = $("sidebar"), b = $("filesBtn");
-    if (!p || !p.classList.contains("open")) return;
-    p.classList.remove("open"); b.classList.remove("on"); b.setAttribute("aria-expanded", "false");
-  },
-  toggle() { const p = $("sidebar"); if (p && p.classList.contains("open")) this.close(); else this.open(); }
+  open() { Windows.openApp("files"); },
+  close() { Windows.hideApp("files"); },
+  toggle() { Windows.toggleApp("files"); }
 };
+
+/* bottom-bar buttons (on / focused) and the tab for every open file window */
+function refreshDock() {
+  const fw = Windows.focusedWin();
+  Windows.all().forEach(w => {
+    if (!w.btn) return;
+    const on = !w.hidden;
+    w.btn.classList.toggle("on", on);
+    w.btn.classList.toggle("focused", on && fw === w);
+    w.btn.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+  const box = $("tasks");
+  if (!box) return;
+  box.replaceChildren(...tabs.map(t => {
+    const x = h("button", { class: "task-x", title: "Close", "aria-label": "Close " + t.path, text: "✕" });
+    x.onclick = e => { e.stopPropagation(); closeTab(t); };
+    const b = h("div", { class: "task" + (t.win === fw ? " active" : "") + (t.win.hidden ? " min" : ""), role: "tab", tabindex: "0", title: t.path, "aria-selected": t.win === fw ? "true" : "false" },
+      h("span", { class: "task-ico", text: icon(t.path) }), h("span", { class: "task-name", text: t.path.split("/").pop() }), x);
+    const toggle = () => { if (t.win.hidden) Windows.show(t.win); else if (Windows.focusedWin() === t.win) Windows.hide(t.win); else Windows.focus(t.win); };
+    b.onclick = e => { e.stopPropagation(); toggle(); };
+    b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+    b.onauxclick = e => { if (e.button === 1) { e.preventDefault(); closeTab(t); } };
+    return b;
+  }));
+  const act = box.querySelector(".task.active");
+  if (act) {   // keep the active tab in view without scrolling the page
+    if (act.offsetLeft < box.scrollLeft) box.scrollLeft = act.offsetLeft - 4;
+    else if (act.offsetLeft + act.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollLeft = act.offsetLeft + act.offsetWidth - box.clientWidth + 4;
+  }
+}
 
 /* Compare the version in style.css with this file's. Retries because the stylesheet can still be loading. */
 function checkVersions(stamp, tries) {
@@ -1963,6 +2147,130 @@ function checkVersions(stamp, tries) {
     : "style.css didn’t load or is out of date. Upload the newest style.css.";
 }
 
+function updateRepoHeader() {
+  const n = $("repoName"); if (!n) return;
+  n.textContent = repo.user + "/" + repo.name;
+  const hb = $("homeBtn"); if (hb) hb.style.display = isHome() ? "none" : "";
+  const w = Windows.get("files"); if (w) w.setTitle("Files · " + repo.user + "/" + repo.name);
+}
+function rememberRepo() {
+  const list = Store.get("recent", []).filter(r => !(r.user === repo.user && r.name === repo.name));
+  list.unshift({ user: repo.user, name: repo.name, ref: repo.ref || "" });
+  Store.set("recent", list.slice(0, 8));
+  Repos.refreshRecent();
+}
+
+/* ---------- the Files window ---------- */
+function mountFiles() {
+  const homeBtn = h("button", { class: "tbtn", id: "homeBtn", style: "display:none", text: "↩ Back to the home repo" });
+  homeBtn.onclick = () => switchRepo({ user: homeRepo.user, name: homeRepo.name, ref: homeRepo.ref });
+  const content = h("div", { class: "files-content", id: "filesContent" },
+    h("header", {}, h("div", { id: "repoName", text: "Loading…" }), h("div", { id: "repoMeta" }),
+      h("div", { class: "pk-row home-row" }, homeBtn),
+      h("input", { id: "search", type: "search", placeholder: "Filter files…", autocomplete: "off" })),
+    h("div", { id: "fileList" }, msg("Loading files…")),
+    h("div", { class: "ver", id: "verStamp", text: "Viewer " + VERSION_NOTE }));
+  Windows.app({ id: "files", btnId: "filesBtn", title: "Files", icon: ICONS.file, content, w: 340, h: 520 });
+  $("search").addEventListener("input", e => renderList(e.target.value));
+  content.addEventListener("winopen", () => {
+    if (!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) { const s = $("search"); if (s) s.focus(); }
+  });
+}
+
+/* ---------- find a GitHub repo and browse its files ---------- */
+const Repos = (() => {
+  let input, noteEl, results, recentBox, busy = false;
+  const parseSpec = q => {
+    q = q.trim();
+    let m = /^(?:https?:\/\/)?(?:www\.)?github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:\/tree\/([^\/?#]+))?(?:[\/?#].*)?$/i.exec(q);
+    if (m) return { user: m[1], name: m[2], ref: m[3] || "" };
+    m = /^([\w.-]+)\/([\w.-]+)$/.exec(q);
+    return m ? { user: m[1], name: m[2].replace(/\.git$/, ""), ref: "" } : null;
+  };
+  const say = (text, err) => { noteEl.className = "cm-note" + (err ? " err" : ""); noteEl.textContent = text || ""; };
+  const short = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n);
+
+  async function openRepo(spec) {
+    if (busy) return;
+    busy = true;
+    say("Opening " + spec.user + "/" + spec.name + "…");
+    const ok = await switchRepo(spec);
+    busy = false;
+    say(ok ? "Opened " + repo.user + "/" + repo.name + ". Its files are in the Files window." : "Couldn’t read that repo’s files. Details are in the Files window.", !ok);
+  }
+  function renderResults(items) {
+    results.replaceChildren(...items.map(it => {
+      const open = h("button", { class: "tbtn primary", text: "Open" });
+      open.onclick = () => openRepo({ user: it.owner.login, name: it.name, ref: it.default_branch, big: (it.size || 0) > 51200 });
+      const meta = [it.language, "★ " + short(it.stargazers_count || 0), it.size ? fmtSize(it.size * 1024) : "", it.fork ? "fork" : ""].filter(Boolean).join(" · ");
+      return h("div", { class: "repo-row" },
+        h("div", { class: "repo-main" }, h("div", { class: "repo-name", text: it.full_name }),
+          h("div", { class: "repo-desc", text: it.description || "No description" }), h("div", { class: "repo-meta", text: meta })), open);
+    }));
+  }
+  async function run(q) {
+    q = String(q || "").trim();
+    if (!q) { say("Type a repo name to search, or user/repo to open one.", true); return; }
+    const spec = parseSpec(q);
+    if (spec) { openRepo(spec); return; }
+    say("Searching GitHub…");
+    try {
+      const res = await apiFetch("https://api.github.com/search/repositories?per_page=20&q=" + encodeURIComponent(q));
+      const data = await res.json(), items = data.items || [];
+      renderResults(items);
+      say(items.length ? items.length + " result" + (items.length === 1 ? "" : "s") + (data.total_count > items.length ? " (top " + items.length + " of " + data.total_count + ")" : "") + "." : "No repositories found.");
+    } catch (e) {
+      results.replaceChildren();
+      say(e.status === 403 || e.status === 429
+        ? "GitHub only allows about 10 anonymous searches a minute. Wait a moment, or type user/repo to open a repo directly."
+        : "Search failed: " + e.message, true);
+    }
+  }
+  function refreshRecent() {
+    if (!recentBox) return;
+    const chips = [];
+    if (homeRepo) chips.push({ label: "Home · " + homeRepo.user + "/" + homeRepo.name, spec: homeRepo });
+    Store.get("recent", []).forEach(r => { if (!homeRepo || r.user !== homeRepo.user || r.name !== homeRepo.name) chips.push({ label: r.user + "/" + r.name, spec: r }); });
+    recentBox.replaceChildren(...chips.map(c => {
+      const b = h("button", { class: "chip x", text: c.label });
+      b.onclick = () => openRepo({ user: c.spec.user, name: c.spec.name, ref: c.spec.ref });
+      return b;
+    }));
+  }
+  function mount() {
+    input = h("input", { class: "cm-input", id: "repoQuery", type: "search", placeholder: "Search GitHub, or type user/repo", autocomplete: "off", "aria-label": "Search GitHub repositories" });
+    const go = h("button", { class: "tbtn primary", text: "Search" });
+    noteEl = h("div", { class: "cm-note" });
+    results = h("div", { class: "repo-list" });
+    recentBox = h("div", { class: "pk-chips" });
+    go.onclick = () => run(input.value);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); run(input.value); } });
+    const content = h("div", { class: "win-content", id: "reposMenu" },
+      h("div", { class: "cm-hint", text: "Type a name to search GitHub, or paste user/repo or a github.com link to open a repo directly. Public repos only. Opening one replaces the list in the Files window." }),
+      h("div", { class: "pk-row" }, input, go), noteEl,
+      h("div", { class: "cm-label", text: "Recent" }), recentBox,
+      h("div", { class: "cm-label", text: "Results" }), results);
+    Windows.app({ id: "repos", btnId: "reposBtn", title: "Find a GitHub repo", icon: ICONS.search, content, w: 470, h: 560 });
+    content.addEventListener("winopen", () => { refreshRecent(); if (!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) input.focus(); });
+    refreshRecent();
+  }
+  return { mount, refreshRecent, parseSpec };
+})();
+
+async function switchRepo(spec) {
+  closeAllTabs();
+  repo = { user: spec.user, name: spec.name, ref: spec.ref || "", big: !!spec.big };
+  files = []; loadDone = false;
+  updateRepoHeader();
+  const s = $("search"); if (s) s.value = "";
+  $("fileList").replaceChildren(msg("Loading files…"));
+  status("Loading…");
+  Windows.openApp("files");
+  const ok = await loadAndRender(false);
+  if (ok) rememberRepo();
+  return ok;
+}
+
 function buildUI() {
   const appEl = $("app");
   appEl.replaceChildren();   // build everything here, so an older index.svg can’t get in the way
@@ -1970,61 +2278,30 @@ function buildUI() {
   const bgLayer = h("div", { id: "bgLayer" });
   const bgDim = h("div", { id: "bgDim" });
   const canvas = h("canvas", { id: "rain", "aria-hidden": "true" });
-  const topbar = h("div", { class: "topbar", id: "topbar" });
-
-  /* the window that shows the active tab */
-  const toolbar = h("div", { id: "toolbar" },
-    h("div", { id: "title", text: "No file open" }),
-    h("button", { class: "tbtn", id: "toggleBtn", style: "display:none" }),
-    h("a", { class: "tbtn", id: "liveLink", style: "display:none", target: "_blank", rel: "noopener", text: "Open page" }),
-    h("a", { class: "tbtn", id: "rawLink", style: "display:none", target: "_blank", rel: "noopener", text: "Open raw" }),
-    h("button", { class: "tbtn", id: "fsBtn", title: "Fullscreen (F)", text: "⛶ Fullscreen" }));
   const desk = h("div", { id: "desk", class: "desk" },
-    h("span", { class: "ico big" }, h("img", { src: ICONS.file, alt: "" })),
+    h("span", { class: "desk-glyph" }, h("img", { src: ICONS.file, alt: "" })),
     h("div", { class: "desk-title", text: "Nothing open" }),
-    h("div", { class: "desk-text", text: "Open Files from the bar at the bottom, then pick as many files as you like. Each one gets its own tab down there." }),
-    h("button", { class: "tbtn", id: "deskBtn", text: "Open Files" }));
-  const view = h("div", { id: "view" }, desk);
-  const content = h("div", { id: "content" }, view, h("button", { class: "exit-fs", id: "exitFs", text: "✕ Exit fullscreen" }));
-  const main = h("main", { id: "main" }, toolbar, content);
-
-  /* the Files panel (keeps the ids the list code uses) */
-  const panel = h("aside", { id: "sidebar", class: "files-panel", "aria-label": "Files" },
-    h("header", {}, h("div", { id: "repoName", text: "Loading…" }), h("div", { id: "repoMeta" }),
-      h("input", { id: "search", type: "search", placeholder: "Filter files…", autocomplete: "off" })),
-    h("div", { id: "fileList" }, msg("Loading files…")),
-    h("div", { class: "ver", id: "verStamp", text: "Viewer " + VERSION_NOTE }));
-  const body = h("div", { class: "body", id: "body" }, main, panel);
-
-  /* the bottom bar */
-  const filesBtn = h("button", { class: "task-files", id: "filesBtn", "aria-haspopup": "true", "aria-expanded": "false" },
-    h("span", { class: "ico" }, h("img", { src: ICONS.file, alt: "" })), h("span", { class: "task-files-label", text: "Files" }));
+    h("div", { class: "desk-text", text: "Use the icons on the bottom bar: Files to browse this repo, the magnifier to find another GitHub repo, then Cloaking, Panic key and Settings." }));
+  const desktop = h("div", { id: "desktop", class: "desktop" }, desk);
+  const dockApps = h("div", { id: "dockApps", class: "dock-apps" });
   const tasks = h("div", { id: "tasks", class: "tasks", role: "tablist" });
-  const taskbar = h("div", { class: "taskbar", id: "taskbar" }, filesBtn, tasks);
+  const tray = h("div", { id: "tray", class: "tray" });
+  const taskbar = h("div", { class: "taskbar", id: "taskbar" }, dockApps, h("span", { class: "dock-sep" }), tasks, tray);
+  appEl.append(h("div", { class: "stage", id: "stage" }, bgLayer, bgDim, canvas, desktop, taskbar));
 
-  appEl.append(h("div", { class: "stage", id: "stage" }, bgLayer, bgDim, canvas, topbar, body, taskbar));
-
+  Windows.init();
   Rain = startRain(canvas);
-  Cloak.mount(topbar);       // creates the spacer + status box
-  Panic.mount(topbar);       // these two slot in before the spacer, in order
-  SettingsUI.mount(topbar);
+  mountFiles();        // the bottom-bar buttons appear in this order
+  Repos.mount();
+  Cloak.mount(tray);   // also puts the Cloaking status box in the tray
+  Panic.mount();
+  SettingsUI.mount();
 
-  /* wiring */
-  filesBtn.onclick = e => { e.stopPropagation(); FilesPanel.toggle(); };
-  $("deskBtn").onclick = e => { e.stopPropagation(); FilesPanel.open(); };
-  panel.addEventListener("click", e => e.stopPropagation());
-  $("search").addEventListener("input", e => renderList(e.target.value));
-  $("fsBtn").addEventListener("click", toggleFs);
-  $("exitFs").addEventListener("click", toggleFs);
-  document.addEventListener("click", () => { closeMenus(); FilesPanel.close(); });
-  document.addEventListener("fullscreenchange", updateFsBtn);
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { closeMenus(); FilesPanel.close(); }
     if (Loader.isOpen()) return;   // don't trigger viewer shortcuts while the game is up
     const tag = ((e.target && e.target.localName) || "").toLowerCase();
     if (tag === "input" || tag === "textarea" || tag === "select" || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "f" || e.key === "F") toggleFs();
-    if (e.key === "Escape" && app().classList.contains("focus")) { app().classList.remove("focus"); updateFsBtn(); }
+    if (e.key === "f" || e.key === "F") { const fw = Windows.focusedWin(); if (fw && fw.tab) toggleFs(fw.tab); }
   });
 
   applyTheme();
@@ -2036,26 +2313,12 @@ function buildUI() {
   document.addEventListener("pointerdown", () => { Persist.request(); }, { once: true });
 }
 
-
-async function init() {
-  loadDone = false;
-  files = [];
-  Loader.start();   // shows the minesweeper screen if the sidebar is still empty after a moment
-  status("viewer.js running…");
-  $("fileList").replaceChildren(msg("Loading files…"));
-  repo = detectRepo();
-  if (!repo.user || !repo.name) {
-    $("repoName").textContent = "Repo not detected";
-    const text = "Couldn’t work out the repo from this URL (" + location.hostname + location.pathname +
-      "). Set CONFIG in viewer.js, or add ?user=NAME&repo=REPO to the URL.";
-    $("fileList").replaceChildren(msg(text, true));
-    Loader.fail([text]);
-    return;
-  }
-  $("repoName").textContent = repo.user + "/" + repo.name;
+/* loads the file list for `repo` into the Files window. isInit = the first load (drives the loading screen + restores tabs) */
+async function loadAndRender(isInit) {
+  const hide = isHome() ? HIDDEN : [];
   try {
     const all = await loadFileList();
-    files = all.filter(f => !HIDDEN.includes(f.path)).sort((a, b) => {
+    files = all.filter(f => !hide.includes(f.path)).sort((a, b) => {
       const da = a.path.includes("/") ? a.path.slice(0, a.path.lastIndexOf("/")) : "";
       const db = b.path.includes("/") ? b.path.slice(0, b.path.lastIndexOf("/")) : "";
       if (da !== db) return da === "" ? -1 : db === "" ? 1 : da.localeCompare(db);
@@ -2064,12 +2327,17 @@ async function init() {
     const via = repo.via === "files.json" ? " · files.json"
       : repo.via === "saved" ? " · saved list (" + Math.max(1, Math.round((Date.now() - (repo.savedAt || Date.now())) / 60000)) + " min old)" : "";
     status(files.length + " file" + (files.length === 1 ? "" : "s") + " · " + repo.ref + via + (repo.big ? " · large repo" : ""));
+    updateRepoHeader();
     renderList();
     loadDone = true;
-    Loader.check();   // confirms the buttons are on the sidebar, then offers "Go to files list"
-    const initial = decodeURIComponent(location.hash.slice(1));
-    restoreSession(initial);
-    if (initial && files.some(f => f.path === initial)) openFile(initial);
+    if (isInit) {
+      homeRepo.ref = repo.ref;
+      Loader.check();   // confirms the buttons are in the list, then offers "Go to files list"
+      const initial = decodeURIComponent(location.hash.slice(1));
+      restoreSession(initial);
+      if (initial && files.some(f => f.path === initial)) openFile(initial);
+    }
+    return true;
   } catch (err) {
     status("failed");
     const lines = err.details || [err.message];
@@ -2079,10 +2347,30 @@ async function init() {
       h("div", { text: "Could not load the file list for " + repo.user + "/" + repo.name + ":" }),
       h("p", {}, ...lines.map(row)),
       h("p", {}, ...hints.map(row))));
-    Loader.fail(["Could not load the file list for " + repo.user + "/" + repo.name + ".", ...lines, ...hints]);
+    if (isInit) Loader.fail(["Could not load the file list for " + repo.user + "/" + repo.name + ".", ...lines, ...hints]);
+    return false;
   }
 }
 
+async function init() {
+  loadDone = false;
+  files = [];
+  Loader.start();   // shows the minesweeper screen if the file list is still empty after a moment
+  status("viewer.js running…");
+  $("fileList").replaceChildren(msg("Loading files…"));
+  repo = detectRepo();
+  homeRepo = { user: repo.user, name: repo.name, ref: repo.ref || "" };
+  if (!repo.user || !repo.name) {
+    $("repoName").textContent = "Repo not detected";
+    const text = "Couldn’t work out the repo from this URL (" + location.hostname + location.pathname +
+      "). Set CONFIG in viewer.js, or add ?user=NAME&repo=REPO to the URL.";
+    $("fileList").replaceChildren(msg(text, true));
+    Loader.fail([text]);
+    return;
+  }
+  updateRepoHeader();
+  await loadAndRender(true);
+}
 
 window.addEventListener("error", e => status("Script error: " + e.message));
 window.addEventListener("unhandledrejection", e => status("Error: " + (e.reason && e.reason.message || e.reason)));
