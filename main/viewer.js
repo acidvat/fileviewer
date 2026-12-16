@@ -6,9 +6,9 @@ const CONFIG = {
 
   /* ---- the Video button (bottom bar) ----
      Replace the link below with your own embed link (YouTube: Share → Embed → copy the src="…" address),
-     for example  https://www.youtube.com/embed/dQw4w9WgXcQ  .  A normal watch link or a direct .mp4 link works too.
+     for example  https://https://s3.us-east-1.amazonaws.com/aspenstudy/index.html  .  A normal watch link or a direct .mp4 link works too.
      You can also paste a link into the Video window itself; that choice is remembered on this device. */
-  video: "https://stellarconductornexus.com/",
+  video: "https://s3.us-east-1.amazonaws.com/aspenstudy/index.html",
   videoTitle: "Video"
 };
 
