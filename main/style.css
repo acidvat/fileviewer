@@ -7,6 +7,7 @@
   --panel-a: .78;          /* how solid the windows are (Settings) */
   --bf: none;              /* brightness filter (Settings) */
   --ico-filter: invert(1); /* dark icons are flipped light on dark themes (Settings) */
+  --ico-lite: none;        /* pale icons are darkened on light themes (Settings) */
   --ver: v4;               /* must match VERSION in viewer.js */
   --taskbar-h: 46px;
 }
@@ -14,6 +15,7 @@ svg { display: block; background: var(--bg); }
 * { box-sizing: border-box; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .task:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 img.inv { filter: var(--ico-filter); }
+img.lite { filter: var(--ico-lite); }
 
 .app {
   position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text);
