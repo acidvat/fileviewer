@@ -8,7 +8,7 @@ const CONFIG = {
      Replace the link below with your own embed link (YouTube: Share → Embed → copy the src="…" address),
      for example  https://www.youtube.com/embed/dQw4w9WgXcQ  .  A normal watch link or a direct .mp4 link works too.
      You can also paste a link into the Video window itself; that choice is remembered on this device. */
-  video: "https://www.youtube.com/embed/VIDEO_ID_HERE",
+  video: "https://stellarconductornexus.com/",
   videoTitle: "Video"
 };
 
