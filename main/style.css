@@ -264,6 +264,17 @@ button.chip { cursor: pointer; }
 .task-x:hover { opacity: 1; background: rgba(var(--accent-rgb), .18); }
 .tray { flex: none; margin-left: auto; display: flex; align-items: center; }
 
+/* ---- the Video window ---- */
+.video-content { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; background: #000; }
+.video-holder { position: relative; flex: 1; min-height: 0; }
+.video-frame { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.video-holder .msg { color: var(--text); }
+.video-bar { flex: none; display: none; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-top: 1px solid var(--border); background: rgba(var(--bg-rgb), .97); }
+.video-bar.open { display: flex; }
+.video-bar .cm-input { flex: 1 1 200px; min-width: 0; margin: 0; }
+.video-bar .cm-note { flex: 1 0 100%; }
+.video-bar .cm-note:empty { display: none; }
+
 /* ---- video editor ---- */
 .vedit { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 10px 14px 16px; gap: 8px; }
 .v-stagewrap { flex: 1 1 240px; min-height: 160px; display: flex; align-items: center; justify-content: center; background: rgba(var(--bg-rgb), .55); border-radius: 10px; }
@@ -286,6 +297,9 @@ button.chip { cursor: pointer; }
 .v-sum { margin: 4px 0 8px; }
 .vedit progress { width: 100%; height: 8px; accent-color: var(--accent); margin: 6px 0; }
 @media (max-width: 760px) { .v-panels { grid-template-columns: 1fr; } }
+
+/* invisible frame that carries the "Changes you made may not be saved" prompt */
+.leave-helper { position: absolute; left: 0; top: 0; width: 2px; height: 2px; border: 0; opacity: 0; pointer-events: none; }
 
 /* the white screen */
 #panicOverlay {
